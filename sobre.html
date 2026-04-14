@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bem Vindo ao Piaget Almada</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="shortcut icon" href="midia/Logo-Oficial-2026-PIAGET.png" type="image/x-icon">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+
+    <header>
+    <nav>
+        <a href="https://www.ipiaget.org/campus/campus-de-almada/" target="_blank">
+            <img src="midia/Piaget_logo_cores.png" alt="Piaget Almada Logo" class="logo">
+        </a>
+
+        <div class="hamburger" id="hamburger">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+
+        <ul class="navlinks" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="sobre.html">Sobre</a></li>
+            <li><a href="campus.html">Campus</a></li>
+            <li><a href="curso.html">Cursos</a></li>
+            <li><a href="contatos.html">Contatos</a></li>
+        </ul>
+    </nav>
+</header>
+
+    <main>
+        <section class="sobre-conteiner">
+            <div class="sobre-info">
+                <h1>Sobre o Piaget Almada</h1>
+                <p>O Instituto Piaget é uma instituição de ensino superior privada portuguesa, fundada em 1978. O Campus de Almada, localizado numa das zonas mais dinâmicas da Grande Lisboa, destaca-se pela sua oferta diversificada em áreas como Educação, Tecnologia e Gestão, Saúde e Ensino Universitário. Com modernas infraestruturas e uma forte ligação à comunidade, este campus é uma referência no ensino superior, promovendo a excelência no ensino e na investigação.</p>
+            </div>
+            <div class="sobre-logo">
+                <img src="midia/Logo-Oficial-2026-PIAGET.png" alt="Imagem do Campus de Almada" class="s-logo">
+            </div>
+        </section>
+
+        <div class="mapa">
+            <h2>Localização do Campus</h2>
+
+            <div class="map-controls">
+                <button onclick="trocarCamada('normal')">🗺 Mapa</button>
+                <button onclick="trocarCamada('sat')">🛰 Satélite</button>
+                <button onclick="efeito3D()">🔳 Vista 3D</button>
+            </div>
+
+            <div id="map"></div>
+
+            <a class="btn-maps" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=38.6664,-9.1769">
+                📍 Obter Direções
+            </a>
+        </div>
+
+        <section class="contatos">
+            <div class="info card">
+                <h2>Contatos</h2>
+                <p><strong>Endereço:</strong> Avenida Jorge Peixinho, n.º 30, Quinta da Arreinela 2805-059 ALMADA</p>
+                <p><strong>Telefone:</strong> 212 946 250 | <strong>Fax:</strong> 212 946 251</p>
+                <p><strong>Email:</strong> <a href="mailto:info@almada.ipiaget.pt">info@almada.ipiaget.pt</a></p>
+                
+                <h3 class="mt-2">Serviços Académicos</h3>
+                <p><strong>Telefone:</strong> +351 212 946 261</p>
+                <p><strong>Email:</strong> <a href="mailto:sa.almada@ipiaget.pt">sa.almada@ipiaget.pt</a></p>
+            </div>
+            <div class="horarios card">
+                <h3>Horários</h3>
+                <h4>Serviços Académicos</h4>
+                <ul>
+                    <li>Segunda-feira: 14H00–16H00</li>
+                    <li>Terça-feira: 10H00–12H00</li>
+                    <li>Quarta-feira: 14H00—16H00</li>
+                    <li>Quinta-feira: 10H00–12H00</li>
+                    <li>Sexta-feira: 16H00—18H00</li>
+                </ul>
+                <p class="nota-horario">O atendimento fora deste horário poderá ser efetuado por marcação.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+    <div class="footer-container">
+
+        <div class="footer-col">
+            <div class="logo-ftr">
+                <img src="midia/Piaget_logo_negativo.png" alt="Footer-Logo">
+            </div>
+            <h3>Segue-nos</h3>
+            <div class="footer-links">
+                <ul>
+                    <li><a href="https://www.facebook.com/institutopiaget/" target="_blank"><i class="fab fa-facebook"></i></a></li>
+                    <li><a href="https://x.com/ipiaget" target="_blank"><i class="fab fa-twitter"></i></a></li>
+                    <li><a href="https://www.linkedin.com/school/institutopiaget/" target="_blank"><i class="fab fa-linkedin"></i></a></li>
+                    <li><a href="https://www.instagram.com/ipiaget/" target="_blank"><i class="fab fa-instagram"></i></a></li>
+                    <li><a href="https://www.tiktok.com/@i.piaget" target="_blank"><i class="fab fa-tiktok"></i></a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h3>Ensino</h3>
+            <a href="https://www.ipiaget.org/ctesp/" target="_blank">CTeSP</a>
+            <a href="https://www.ipiaget.org/licenciaturas/" target="_blank">Licenciaturas</a>
+            <a href="https://www.ipiaget.org/mestrados/" target="_blank">Mestrados</a>
+            <a href="https://www.ipiaget.org/pgs/" target="_blank">Pós-graduações</a>
+        </div>
+
+        <div class="footer-col">
+            <h3>Campus</h3>
+            <a href="https://www.ipiaget.org/campus/campus-de-almada/" target="_blank">Almada</a>
+        </div>
+
+        <div class="footer-col">
+            <h3>Info</h3>
+            <a href="https://inforestudante.ipiaget.org/nonio/security/login.do" target="_blank">Inforestudante</a>
+            <a href="https://login.ipiaget.org/?_gl=1*1pu57y4*_ga*MTg5NTIyMzgyNi4xNzEzMjI3NTIy*_ga_GG5DXSJN9N*MTc0MTU2ODU5Ny41OS4xLjE3NDE1NzAyMzYuMC4wLjA./" target="_blank">e-serviços</a>
+            <a href="https://caap.ipiaget.org/?_gl=1*wmj2wy*_ga*MTg5NTIyMzgyNi4xNzEzMjI3NTIy*_ga_GG5DXSJN9N*MTc0MTU2ODU5Ny41OS4xLjE3NDE1NzAyNTkuMC4wLjA." target="_blank">Antigos Alunos</a>
+            <a href="https://eventos.ipiaget.org/en" target="_blank">Eventos</a>
+            <a href="https://www.ipiaget.org/imagem/" target="_blank">Identidade Visual</a>
+            <a href="https://gestao.ipiaget.org/jobs" target="_blank">Recrutamento</a>
+        </div>
+
+        <div class="footer-col contato-col">
+            <h3>Contacto</h3>
+            <button class="contato-btn">Formulário de Contacto</button>
+            <p>Av. João Paulo II, 1950-157 Lisboa</p>
+            <p>(+351) 808 20 30 49</p>
+            <p class="msg-inf">O valor da chamada corresponde ao valor de uma chamada para a rede fixa, em função do seu plano tarifário.</p>
+            <p>info@piaget.pt</p>
+        </div>
+    </div>
+    <div class="copy">
+        <p>© 2026 Piaget Almada. Todos os direitos reservados.</p>
+        <p>Este SITE é um projeto de Multimédia desenvolvido por <a href="mailto:2025106506@ipiaget.pt" target="_blank">Alexandre Daniel Gomes</a> e <a href="#" target="_blank">Pedro Firmino</a></p>
+    </div>
+</footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

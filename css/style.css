@@ -1,0 +1,951 @@
+:root {
+    --cor-principal: #cc0404ea;
+    --cor-fundo-claro: #f7f7f7;
+    --cor-texto: #333;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    /* Adiciona padding no topo porque o header é fixed/absolute */
+    padding-top: 90px; 
+}
+
+/* HEADER & NAV */
+header nav {
+    display: flex;
+    background-color: #e0dede;
+    position: fixed; /* Fixado no topo para não sumir ao rolar */
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 90px;
+    padding: 0.5rem 5%;
+    box-shadow: 0 2px 4px rgb(191, 178, 178);
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1000; /* Garante que fica acima do mapa */
+} 
+
+header nav .logo {
+    width: 180px;
+    height: auto;
+}
+
+.navlinks {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 30px; /* Substitui margin fixo */
+}
+
+.navlinks li a {
+    text-decoration: none;
+    color: #000;
+    font-size: 18px;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.navlinks li a:hover {
+    color: var(--cor-principal);
+} 
+
+.hamburger {
+    display: none; /* Escondido em telas grandes */
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.hamburger .bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: #333;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+/* SEÇÃO SOBRE */
+.sobre-conteiner {
+    width: 100%;
+    min-height: 90vh; /* min-height evita corte de texto */
+    background-color: var(--cor-fundo-claro);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+    padding: 4rem 5%;
+}
+
+.sobre-info {
+    flex: 1;
+}
+
+.sobre-info h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--cor-principal);
+}
+
+.sobre-info p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--cor-texto);
+    text-align: justify;
+}
+
+.sobre-logo {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.s-logo {
+    width: 100%;
+    max-width: 300px; /* Responsivo */
+    height: auto;
+    border-radius: 50%;
+    box-shadow: 10px 10px rgba(185, 0, 0, 0.5);
+}
+
+/* MAPA */
+.mapa {
+    padding: 4rem 5%;
+    text-align: center;
+    background: linear-gradient(180deg, #0a0f1c, #05070d);
+    color: white;
+}
+
+.mapa h2 {
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+}
+
+#map {
+    height: 450px;
+    width: 100%;
+    border-radius: 16px;
+    box-shadow: 0 0 25px #5e030333;
+    transition: 0.6s ease;
+    z-index: 1; /* Para não cobrir o menu */
+}
+
+/* Controles do Mapa */
+.map-controls {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.map-controls button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: rgb(224, 3, 3);
+    color: #fff;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.map-controls button:hover {
+    transform: scale(1.05);
+    background: rgb(180, 0, 0);
+}
+
+.btn-maps {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    background: #e10606;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 0 12px #ffffff88;
+    transition: 0.3s;
+}
+
+.btn-maps:hover {
+    background: #fff;
+    color: #e10606;
+}
+
+/* Efeito 3D visual JS */
+.map-3d {
+    transform: perspective(1000px) rotateX(25deg) scale(0.95);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+}
+
+/* SEÇÃO CONTATOS */
+.contatos {
+    width: 100%;
+    min-height: 70vh; /* Altura flexível */
+    display: flex;
+    flex-wrap: wrap; /* Permite quebra de linha no mobile */
+    padding: 4rem 5%;
+    background-color: #e0dede;
+    gap: 2rem;
+}
+
+.card {
+    flex: 1;
+    min-width: 300px; /* Evita ficar muito estreito */
+    padding: 2rem;
+    border: 1px solid #aaa;
+    border-radius: 10px;
+    background-color: #f4f4f4;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.contatos h2, .contatos h3, .contatos h4 {
+    margin-bottom: 10px;
+}
+
+.mt-2 { margin-top: 1.5rem; }
+
+.contatos p, .contatos li {
+    margin: 0.5rem 0;
+    color: #333;
+    line-height: 1.5;
+}
+
+.contatos a {
+    color: var(--cor-principal);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* =========================================
+   RESPONSIVIDADE (MEDIA QUERIES)
+   ========================================= */
+@media (max-width: 768px) {
+
+    .hamburger {
+        display: flex; 
+    }
+
+    /* Esconde a lista de links por padrão */
+    .navlinks {
+        display: none; /* Segredo: começa escondido */
+        position: absolute;
+        top: 90px; /* Altura do header */
+        left: 0;
+        width: 100%;
+        background-color: #e0dede; /* Mesma cor do header */
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 0;
+        box-shadow: 0 5px 5px rgba(0,0,0,0.2);
+        z-index: 999;
+    }
+
+    .navlinks li {
+        margin: 15px 0;
+        width: 100%;
+        text-align: center;
+    }
+
+    /* Classe que o JS vai adicionar para MOSTRAR o menu */
+    .navlinks.active {
+        display: flex;
+        animation: descerMenu 0.4s ease forwards;
+    }
+    
+    /* Animação suave de descida */
+    @keyframes descerMenu {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* (Opcional) Transformar hambúrguer em X quando ativo */
+    .hamburger.active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+    .hamburger.active .bar:nth-child(2) {
+        opacity: 0;
+    }
+    .hamburger.active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+    /* Ajuste Sobre */
+    .sobre-conteiner {
+        flex-direction: column-reverse; /* Imagem acima do texto ou vice-versa */
+        padding: 2rem 5%;
+        text-align: center;
+    }
+
+    .sobre-info h1 {
+        font-size: 2rem;
+    }
+
+    .s-logo {
+        width: 200px;
+        margin-bottom: 2rem;
+    }
+
+    /* Ajuste Mapa */
+    #map {
+        height: 300px; /* Mapa menor no mobile */
+    }
+
+    /* Ajuste Contatos */
+    .contatos {
+        flex-direction: column;
+        padding: 2rem 5%;
+    }
+    
+    .card {
+        width: 100%;
+        margin: 0;
+    }
+}
+
+
+/* Secção CAMPUS */
+.campus {
+    background-color: #cdcdcd;
+    width: 100%;
+    min-height: 80vh; /* Alterado de height fixo para min-height */
+    display: flex;
+    flex-wrap: wrap; /* Permite quebrar linha no mobile */
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 3rem 5%; /* % ajuda na responsividade */
+}
+
+.campus-info {
+    flex: 1;
+    min-width: 300px; /* Evita que fique muito espremido */
+}
+
+.campus-info h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--cor-principal);
+}
+
+.campus-info p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--cor-texto);
+    text-align: justify;
+}
+
+.campus-video {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    justify-content: center;
+}
+
+.campus-video video {
+    width: 100%;
+    max-width: 560px;
+    height: 315px; /* Altura base */
+    aspect-ratio: 16/9; /* Mantém proporção em qualquer tela */
+    object-fit: cover;
+    border: 2px solid #000;
+    border-radius: 12px;
+    box-shadow: 5px 10px 30px rgba(0,0,0,0.15);
+    filter: brightness(0.85) contrast(1.1) saturate(1.1);
+}
+
+/* DRONE VIDEO */
+.drone-video {
+    text-align: center;
+    padding: 3rem 3%;
+    margin: auto;
+}
+
+.video-wrapper {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    max-width: 900px;
+}
+
+.drone-video video {
+    width: 100%;
+    height: auto; /* Altura automática para não esticar */
+    max-height: 70vh;
+    border: 2px solid #000;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Centraliza perfeitamente */
+    background: rgba(0,0,0,0.6);
+    color: white;
+    border: none;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.play-btn:hover {
+    background: var(--cor-principal);
+}
+
+.drone-video h2 {
+    background: linear-gradient(90deg,rgb(236, 4, 4) 0%, rgb(255, 253, 253) 0%, rgb(229, 6, 6) 50%, rgb(255, 255, 255) 100%);
+    font-size: 2rem;
+    padding: 1rem 0;
+    margin-bottom: 1.5rem;
+}
+
+/* VIDA ACADÉMICA */
+.vida-academica {
+    background-color: #d6d3d3;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding-bottom: 3rem;
+}
+
+.texto {
+    text-align: center;
+    padding: 0 5%;
+    margin-top: 2rem;
+}
+
+.texto h2 {
+    color: var(--cor-principal);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+/* ESTILOS DO CARROSSEL */
+.imagens {
+    display: flex;
+    justify-content: center;
+    padding: 0 5%;
+}
+
+.carousel {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    height: 400px; /* Altura fixa para o slider */
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.carousel-inner {
+    display: flex;
+    height: 100%;
+    transition: transform 0.5s ease-in-out;
+}
+
+.carousel-img {
+    min-width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+.carousel button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 18px;
+    z-index: 10;
+}
+
+.carousel .prev { left: 10px; }
+.carousel .next { right: 10px; }
+
+/* CUBO 3D (Refeito para funcionar) */
+.container-3d {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 400px;
+    perspective: 1000px;
+    overflow: hidden; /* Evita scrollbar indesejada */
+}
+
+.box-card {
+    width: 150px;
+    height: 150px;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: rodar 10s infinite linear;
+}
+
+@keyframes rodar {
+    from { transform: rotateX(-20deg) rotateY(0deg); }
+    to { transform: rotateX(-20deg) rotateY(360deg); }
+}
+
+.face {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.face img { width: 80%; height: auto; }
+
+.front  { transform: translateZ(75px); }
+.back   { transform: rotateY(180deg) translateZ(75px); }
+.right  { transform: rotateY(90deg) translateZ(75px); }
+.left   { transform: rotateY(-90deg) translateZ(75px); }
+.top    { transform: rotateX(90deg) translateZ(75px); }
+.bottom { transform: rotateX(-90deg) translateZ(75px); }
+
+
+/* ESTILOS DO MODAL */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 2000; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    background-color: rgba(0,0,0,0.9);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.active { display: flex; }
+
+.modal-content {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 5px;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: #fff;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* =========================================
+   RESPONSIVIDADE (MEDIA QUERIES)
+   ========================================= */
+@media (max-width: 768px) {
+    /* Campus: Coloca texto em cima e vídeo em baixo */
+    .campus {
+        flex-direction: column;
+        padding: 2rem 5%;
+        text-align: center;
+    }
+
+    .campus-info p {
+        text-align: left; /* Ou center se preferires */
+    }
+
+    .campus-video iframe {
+        height: auto; /* Altura automática baseada na proporção */
+    }
+
+    /* Ajuste do botão de play para telas touch */
+    .play-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+
+    /* Carrossel mais baixo no mobile */
+    .carousel {
+        height: 250px;
+    }
+
+    /* Títulos menores */
+    .campus-info h1, .drone-video h2, .texto h2 {
+        font-size: 1.8rem;
+    }
+    
+    /* Footer links empilhados se forem muitos, ou menores */
+    footer .social a {
+        font-size: 0.9rem;
+    }
+}
+
+
+/* MAIN CONTAINER */
+.curso-conteiner {
+    width: 100%;
+    padding: 4rem 5%; /* Padding responsivo (não usar rem fixo grande) */
+    text-align: center;
+}
+
+.titulo-principal {
+    font-size: 2.5rem;
+    color: var(--cor-principal);
+    margin-bottom: 3rem;
+    text-transform: uppercase;
+}
+
+/* GRID DOS CURSOS */
+.cursos {
+    display: grid;
+    /* MÁGICA RESPONSIVA: Cria colunas de min 280px e max 1fr */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: 2rem;
+    margin-bottom: 4rem;
+    justify-items: center; /* Centraliza os cards */
+}
+
+/* ESTILO DO CARTÃO */
+.curso {
+    background: #fff;
+    width: 100%;
+    max-width: 350px; /* Limita largura em telas grandes */
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column; /* Alinha conteúdo verticalmente */
+    overflow: hidden;
+    height: 100%; /* Garante altura igual na linha */
+}
+
+.curso:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.curso h2 {
+    background-color: #e4b7b7;
+    color: #4a0404;
+    padding: 1rem;
+    font-size: 1.5rem;
+}
+
+.img-container {
+    padding: 1.5rem;
+    display: flex;
+    justify-content: center;
+}
+
+.curso img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+}
+
+.card-content {
+    padding: 0 1.5rem 2rem 1.5rem;
+    flex: 1; /* Empurra o botão para baixo */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.curso p {
+    color: var(--cor-texto);
+    line-height: 1.5;
+}
+
+/* BOTÕES NOS CARDS */
+.btn-curso {
+    display: inline-block;
+    padding: 10px 25px;
+    border: 2px solid var(--cor-principal);
+    border-radius: 50px;
+    color: #000;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+    align-self: center;
+}
+
+.btn-curso:hover {
+    background-color: var(--cor-principal);
+    color: #fff;
+}
+
+/* BOTÃO OFERTA COMPLETA */
+.oferta-container {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.btn-oferta-completa {
+    display: inline-block;
+    padding: 15px 30px;
+    border: 2px solid var(--cor-principal);
+    background-color: transparent;
+    color: var(--cor-principal);
+    border-radius: 24px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: all 0.3s;
+}
+
+.btn-oferta-completa:hover {
+    background-color: var(--cor-principal);
+    color: #fff;
+    transform: scale(1.05);
+}
+
+/* MEDIA QUERIES (Mobile) */
+@media (max-width: 768px) {
+    /* Ajuste Conteúdo Mobile */
+    .curso-conteiner {
+        padding: 2rem 5%;
+    }
+
+    .titulo-principal {
+        font-size: 2rem;
+        margin-bottom: 2rem;
+    }
+    
+    /* Garante que o card ocupe a largura disponível no mobile */
+    .curso {
+        max-width: 100%; 
+    }
+}
+
+.footer {
+  background: linear-gradient(to right, #1a0005, #000);
+  color: #fff;
+  padding: 60px 8%;
+  font-family: 'Poppins', sans-serif;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 40px;
+  width: 100%;
+}
+
+.footer-col h3 {
+  margin-bottom: 15px;
+  font-size: 20px;
+}
+
+.msg-inf {
+    color: #aaa;
+    font-size: 10px;
+}
+
+.footer-col a {
+  display: block;
+  color: #ddd;
+  text-decoration: none;
+  margin-bottom: 8px;
+  transition: 0.3s;
+}
+
+.footer-col a:hover {
+  color: #cc0404;
+  transform: translateX(5px);
+}
+
+.logo-ftr {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.logo-ftr img {
+    width: 100%;
+    max-width: 300px; /* Responsivo */
+    height: auto;
+}
+
+.footer-links ul {
+  display: flex;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.footer-links a {
+  background: #fff;
+  color: #000;
+  padding: 2px 4px;
+  border-radius: 6px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.footer-links a:hover {
+    background-color: #cc0404;
+}
+
+.contato-btn {
+  background: #cc0404;
+  border: none;
+  padding: 12px 20px;
+  color: white;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contato-btn:hover {
+  background: #a80303;
+}
+
+.contato-col p {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.copy {
+    text-align: center;
+    padding: 2rem;
+    color: #b7b5b5;
+    text-shadow: #313030;
+}
+
+.copy p {
+    margin: 0.5rem;
+}
+
+.copy a {
+    color: rgb(161, 30, 30);
+    font-weight: 900;
+    font-size: 18px;
+}
+
+.copy a:hover {
+    text-decoration: underline;
+    color: #414040;
+    font-size: 19px;
+}
+
+/* Footer Tablet */
+@media (max-width: 768px) {
+  .footer {
+    padding: 50px 6%;
+  }
+
+  .footer-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+  }
+
+  .footer-col h3 {
+    font-size: 16px;
+  }
+
+  .footer-col a {
+    font-size: 14px;
+  }
+
+  .contato-btn {
+    width: 100%;
+  }
+
+  .logo-ftr {
+    justify-content: center;
+  }
+
+  .footer-links ul {
+    justify-content: center;
+    padding-left: 0;
+  }
+}
+ 
+/* Footer Mobile Grande */
+@media (max-width: 768px) {
+  .footer {
+    padding: 50px 6%;
+  }
+
+  .footer-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+  }
+
+  .footer-col h3 {
+    font-size: 18px;
+  }
+
+  .footer-col a {
+    font-size: 14px;
+  }
+
+  .contato-btn {
+    width: 100%;
+  }
+
+  .logo-ftr {
+    justify-content: center;
+  }
+
+  .footer-links ul {
+    justify-content: center;
+    padding-left: 0;
+  }
+}
+
+/* Footer Mobile Pequeno */
+@media (max-width: 480px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .footer-col {
+    margin-bottom: 25px;
+  }
+
+  .logo-ftr img {
+    max-width: 180px;
+  }
+
+  .footer-links ul {
+    justify-content: center;
+  }
+
+  .contato-col p {
+    font-size: 13px;
+  }
+
+  .copy {
+    font-size: 13px;
+    padding: 1.5rem 1rem;
+  }
+
+  .copy a {
+    font-size: 15px;
+  }
+}

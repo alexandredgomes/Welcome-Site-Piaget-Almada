@@ -1,0 +1,373 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Gotham' ;
+}
+
+a {
+  text-decoration: none;
+}
+
+li {
+    list-style: none;
+}
+
+.welcome {
+    background: #161515;
+    width: 100%;
+    min-height: 100svh;
+    height: 100svh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden; /* 🔥 remove scroll lateral */
+    z-index: 1;
+}
+
+.welcome::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    width: 100%;
+    height: 4px;
+    background: #1b1a1a;
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 28px;
+    color: white;
+    cursor: pointer;
+}
+
+.welcome nav {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    backdrop-filter: blur(6px);
+    background: rgba(0,0,0,0.25);
+    z-index: 1;
+}
+
+
+
+.welcome nav .logo {
+    width: 265px;
+    height: 65px;
+    object-fit: cover;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+}
+.nav-links li {
+    margin: 0;
+}
+
+.nav-links li a {
+    color: #fff;
+    font-size: 18px;
+    font-weight: bolder;
+    text-shadow: 0px 2px 4px rgba(0,0,0,0.5);
+    position: relative;
+    padding: 6px 4px;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+/* Hover principal */
+.nav-links li a:hover {
+    color: #f5d7d7;
+    transform: translateY(-2px);
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(255,255,255,0.15);
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(4px); /* efeito vidro 🔥 */
+}
+
+
+.conteiner {
+    text-align: center;
+}
+
+.conteiner h1 {
+    animation: fadeUp 1s ease forwards;
+    color: #ffff;
+    font-weight: bolder;
+    font-size: clamp(28px, 6vw, 60px);
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.conteiner p {
+    color: #fffcfcea;
+    font-weight: 600;
+    font-size: clamp(14px, 3vw, 30px);
+    margin-bottom: 40px;
+}
+
+strong.cor {
+    color: #cc0404ea;
+}
+
+div a {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+}
+.conteiner a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 18px;
+    font-weight: bolder;
+    text-shadow: 0px 2px 4px rgba(0,0,0,0.5);
+    padding: 10px 30px;
+    border: 2px solid rgba(248, 247, 247, 0.3);
+    border-radius: 30px;
+    transition: color 0.3s ease, transform 0.3s ease;
+    
+}   
+
+.conteiner a:hover {
+    background-color: #fff;
+    color: #000;
+    transform: translateY(-2px);
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 30px;
+    box-shadow: 0 0 15px rgba(255,255,255,0.15);
+    background: rgba(255, 255, 255, 0.11);
+    backdrop-filter: blur(4px); /* efeito vidro 🔥 */
+}
+
+.btn-g {
+    background-color: #7e7b7b2a;
+    display: block;
+    margin: 80px;
+    padding: 10px 20px;
+    border: 2px solid rgba(219, 218, 218, 0.652);
+}
+
+.back-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 101%;
+    height: 101%;
+    object-fit: cover;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+    filter: brightness(0.75);
+    display: block;
+}
+
+@media (max-width: 768px) {
+
+    .menu-toggle {
+        display: block;
+        font-size: 30px;
+        z-index: 2001; /* acima de tudo */
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 75%;
+        height: 100vh;
+        background: #332a2a; /* simples */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 40px;
+        transition: right 0.4s ease;
+        z-index: 2000; /* 🔥 FICA NA FRENTE DE TUDO */
+    }
+
+    .nav-links.active {
+        right: 0;
+    }
+
+    .nav-links li a {
+        font-size: 25px;
+    }
+}
+
+
+@media (max-width: 768px) {
+    .conteiner a {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 768px) {
+    .conteiner {
+        padding: 0 15px;
+    }
+}
+
+@media (min-width: 1600px) {
+    .conteiner h1 {
+        font-size: 70px;
+    }
+
+    .conteiner p {
+        font-size: 34px;
+    }
+}
+
+
+@media (min-aspect-ratio: 16/9) {
+    .back-video {
+        width: 100%;
+        height: auto;
+    }
+}
+
+@media (max-aspect-ratio: 16/9) {
+    .back-video {
+        width: auto;
+        height: 100%;
+    }
+}
+
+
+.social-media {
+    position: absolute;
+    bottom: 20px;
+    right: 50%;
+    transform: translateX(50%);
+}
+
+.social-media ul {
+    list-style: none;
+    display: flex;
+    gap: 10px;
+}
+
+.social-media a {
+    color: #fff;
+    font-size: 24px;
+}
+
+.social-media a:hover {
+    font-size: 26px;
+}
+
+.fa-facebook {
+    color: #0077b5;
+    background-color: transparent;
+    transition: color 0.3s;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    padding: 5px;
+}
+
+.fa-twitter {
+    color: #1da1f2;
+    background-color: transparent;
+    transition: color 0.3s;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    padding: 5px;
+}
+
+.fa-linkedin {
+    color: #0077b5;
+    background-color: transparent;
+    transition: color 0.3s;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    padding: 5px;
+}
+
+.fa-instagram {
+    color: #E1306c;
+    background-color: transparent;
+    transition: color 0.3s;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    padding: 5px;
+}
+
+.fa-tiktok {
+    color: black;
+    background-color: transparent;
+    transition: color 0.3s;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    padding: 5px;
+}
+
+.galeria {
+  padding: 80px 6%;
+  text-align: center;
+}
+
+.galeria h1 {
+  font-size: 40px;
+  margin-bottom: 40px;
+  color: #cc0404;
+}
+
+.galeria h2 {
+    font-size: 30px;
+    margin: 5px;
+    margin-top: 35px;
+    padding: 8px;
+}
+
+/* GRID RESPONSIVO AUTOMÁTICO */
+.grid-galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.grid-galeria img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border: 1px solid #332a2a;
+  border-radius: 12px;
+  transition: 0.4s ease;
+  cursor: pointer;
+}
+
+/* Efeito bonito ao passar o mouse */
+.grid-galeria img:hover {
+  height: 300px;
+  transform: scale(1.07);
+  box-shadow: 0 15px 30px rgba(204, 4, 4, 0.4);
+}
+
+.gal-links a {
+    padding: 1rem;
+    color: #f5d7d7;
+    background-color: #9e9c9c;
+    transform: translateY(-2px);
+    border: 2px solid rgba(255, 0, 0, 0.719);
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(255,255,255,0.15);
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(4px); /* efeito vidro 🔥 */
+}
+
